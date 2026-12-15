@@ -6,6 +6,7 @@ iar restul e conținutul paginii (între antet și subsol).
 
 Rulare:  py build.py
 """
+import hashlib
 import pathlib
 import re
 
@@ -28,7 +29,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{r}assets/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v={cssv}">
 </head>
 <body>
 
@@ -70,6 +71,9 @@ def nav_html(active, r, home):
     return "\n".join(rows)
 
 
+# versiunea stilului în adresă, ca browserele să nu folosească un site.css vechi din cache
+CSSV = hashlib.sha1((ROOT / "assets" / "site.css").read_bytes()).hexdigest()[:8]
+
 for src in sorted(PAGES.glob("*.html")):
     text = src.read_text(encoding="utf-8")
     m = re.match(r"<!--(.*?)-->\s*", text, re.S)
@@ -89,7 +93,7 @@ for src in sorted(PAGES.glob("*.html")):
     if meta.get("abs") == "da":  # pagina de eroare: se poate afișa la orice adresă
         r = home = "/"
     html = (
-        HEAD.format(title=meta["title"], desc=meta["desc"], r=r, home=home,
+        HEAD.format(title=meta["title"], desc=meta["desc"], r=r, home=home, cssv=CSSV,
                     nav=nav_html(meta.get("nav", ""), r, home))
         + body.strip("\n") + "\n"
         + FOOT.format(script=script)
