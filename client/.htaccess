@@ -1,0 +1,23 @@
+# Portalul clienților: geolab.ro/client
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /client/
+
+# numai https, fără www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://geolab.ro/client/$1 [R=301,L]
+
+# codul intern nu se servește
+RewriteRule ^_lib(/|$) - [R=404,L]
+
+# rapoartele trec numai prin gate.php (verifică sesiunea și clientul)
+RewriteRule ^r(/|$) gate.php [L]
+</IfModule>
