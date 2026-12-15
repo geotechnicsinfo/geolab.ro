@@ -1,9 +1,10 @@
 # geolab.ro
 
-Site-ul laboratorului geotehnic BBCGEOTECHNIC S.R.L. Site static, fără framework.
+Site-ul laboratorului geotehnic BBCGEOTECHNIC, publicat la https://geolab.ro.
 
-- `pages/*.html` — conținutul fiecărei pagini (doar corpul; prima linie dă titlul și descrierea)
-- `build.py` — asamblează paginile cu antetul și subsolul comune în rădăcină: `python3 build.py`
-- `style.css`, `assets/` — stil și resurse
+- Textele paginilor sunt în `pages/`; stilul comun în `assets/site.css`.
+- `py build.py` asamblează paginile finale: `index.html`, `incercari/`, `echipamente/`, `404.html`.
+- Publicare: fișierele construite și `.htaccess` se urcă în folderul `geolab.ro` de pe hostingul cyber_Folks (contul cPanel geotechnic.ro).
+- Pe site nu se afișează adresa poștală.
 
-Paginile din rădăcină sunt generate; se editează doar `pages/`.
+Draftul din octombrie 2026 e păstrat la tag-ul `draft-octombrie-2026`.

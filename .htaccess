@@ -1,0 +1,41 @@
+# Site static geolab.ro. Sursa: github.com/geotechnicsinfo/geolab.ro
+# WordPress-ul din noiembrie 2026 e arhivat în /home/d39ce6a9e8/geolab-wordpress-arhiva-20261215
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php7_module>
+ php_value error_log "/home/d39ce6a9e8/logs/php.error.log"
+ php_flag log_errors On
+</IfModule>
+<IfModule lsapi_module>
+ php_value error_log "/home/d39ce6a9e8/logs/php.error.log"
+ php_flag log_errors On
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# https și fără www (în afară de verificările pentru certificatul SSL)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://geolab.ro%{REQUEST_URI} [R=301,L]
+
+# vechile adrese WordPress
+RewriteRule ^autorizare/?$ /#autorizare [R=301,NE,L]
+RewriteRule ^(acasa|contact|sample-page|privacy-policy|feed|comments/feed)/?$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 7 days"
+</IfModule>
