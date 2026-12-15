@@ -94,7 +94,9 @@ $size = (int)filesize($real);
 $mtime = (int)filemtime($real);
 $etag = '"' . dechex($mtime) . '-' . dechex($size) . '"';
 
-gl_headers();
+// rapoartele încarcă hărți (OpenStreetMap, Esri) care cer să știe site-ul de origine;
+// se trimite doar domeniul (https://geolab.ro), nu și calea raportului
+gl_headers('strict-origin-when-cross-origin');
 header('Content-Type: ' . $type);
 header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
 header('ETag: ' . $etag);

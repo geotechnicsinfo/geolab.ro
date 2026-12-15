@@ -57,11 +57,11 @@ function gl_url(string $path = ''): string
     return gl_base() . '/' . ltrim($path, '/');
 }
 
-function gl_headers(): void
+function gl_headers(string $referrer = 'same-origin'): void
 {
     header('X-Robots-Tag: noindex, nofollow');
     header('X-Content-Type-Options: nosniff');
-    header('Referrer-Policy: same-origin');
+    header('Referrer-Policy: ' . $referrer);
     header('X-Frame-Options: SAMEORIGIN');
 }
 
