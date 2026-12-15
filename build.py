@@ -38,6 +38,7 @@ HEAD = """<!DOCTYPE html>
     <nav aria-label="Principal">
 {nav}
     </nav>
+    <a class="client" href="{r}client/">Zona clienților</a>
   </div>
 </header>
 
