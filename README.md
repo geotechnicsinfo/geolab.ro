@@ -7,4 +7,4 @@ Site-ul laboratorului geotehnic BBCGEOTECHNIC, publicat la https://geolab.ro.
 - Publicare: fișierele construite și `.htaccess` se urcă în folderul `geolab.ro` de pe hostingul cyber_Folks (contul cPanel geotechnic.ro).
 - Pe site nu se afișează adresa poștală.
 
-Draftul din octombrie 2026 e păstrat la tag-ul `draft-octombrie-2026`.
+Draftul din octombrie 2026 e păstrat în ramura `draft-octombrie-2026`.
