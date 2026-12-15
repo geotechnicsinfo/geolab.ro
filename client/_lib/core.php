@@ -463,17 +463,18 @@ function gl_layout_start(string $title, ?array $user = null): void
         . '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">'
         . '<link rel="stylesheet" href="' . h($css) . '"></head><body>';
     echo '<header class="bar"><div class="wrap">'
-        . '<a class="brand" href="' . h(gl_url('')) . '">BBCGEOTECHNIC<i></i></a>';
+        . '<a class="brand" href="/">BBCGEOTECHNIC<i></i></a>';
+    echo '<nav>';
+    echo '<a class="home" href="/"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.8 6.2V13.5h3.2v-4h2v4h3.2V6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Acasă</a>';
     if ($user) {
-        echo '<nav>';
         echo '<a href="' . h(gl_url('')) . '">Lucrările mele</a>';
         if (($user['rol'] ?? '') === 'admin') {
             echo '<a href="' . h(gl_url('admin.php')) . '">Administrare</a>';
         }
         echo '<a href="' . h(gl_url('parola.php')) . '">Parola</a>';
         echo '<form method="post" action="' . h(gl_url('logout.php')) . '"><input type="hidden" name="csrf" value="' . h(gl_csrf()) . '"><button type="submit">Ieșire</button></form>';
-        echo '</nav>';
     }
+    echo '</nav>';
     echo '</div></header><main class="wrap">';
 }
 

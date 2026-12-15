@@ -26,6 +26,8 @@ main{flex:1;padding-bottom:72px}
 .bar nav{display:flex;align-items:center;gap:22px;font-size:15px}
 .bar nav a{text-decoration:none;opacity:.9}
 .bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.bar nav a.home{display:inline-flex;align-items:center;gap:6px}
+.bar nav a.home svg{margin-top:-1px}
 .bar nav form{margin:0}
 .bar nav button{font:inherit;color:inherit;background:none;border:1px solid rgba(255,255,255,.45);padding:6px 14px;cursor:pointer}
 .bar nav button:hover{border-color:#fff}
